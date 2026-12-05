@@ -196,6 +196,8 @@ async def test_exception_agent_tool_loop():
 
     async def generate_content(model, contents, config):
         seen.append(len(contents))
+        # The Gemini API rejects any other role ("Role 'tool' is not supported").
+        assert {c.role for c in contents} <= {"user", "model"}, [c.role for c in contents]
         return script.pop(0)
 
     fake_client = SimpleNamespace(aio=SimpleNamespace(models=SimpleNamespace(generate_content=generate_content)))
@@ -349,6 +351,7 @@ async def test_review_is_one_shot_and_stores_numbers():
     payload = review.ReviewPayload(action="approve", corrected_data={"total_amount": "1,234.50"})
     out = await review.review_invoice(str(oid), payload)
     assert out["status"] == "approved" and col.doc["status"] == "approved"
+    assert out["message"] == "Invoice approved successfully"
     assert seen["original"] == {"total_amount": 100.0} and seen["corrected"] == {"total_amount": 1234.5}
     for action in ("approve", "reject"):
         try:
@@ -356,6 +359,22 @@ async def test_review_is_one_shot_and_stores_numbers():
             raise AssertionError("expected 409")
         except HTTPException as e:
             assert e.status_code == 409
+
+
+def test_prompts_fix_indian_date_order():
+    from agents.prompts import get_extraction_prompt, get_po_extraction_prompt
+    for prompt in (get_extraction_prompt(), get_po_extraction_prompt()):
+        assert "DAY/MONTH/YEAR" in prompt and "2026-12-05" in prompt
+
+
+def test_explanations_match_the_code():
+    from tools import explainability as ex
+    no_po = " ".join(ex.explain_po_match({"po_status": "MISSING", "po_number": None})["reason"])
+    assert "cites no PO number" in no_po and "'None'" not in no_po
+    dup = " ".join(ex.explain_duplicate_check({"is_duplicate": False})["reason"])
+    assert "review_required" in dup and "Hashed" not in dup
+    gl = " ".join(ex.explain_gl_assignment("paper", {"gl_code": "5005", "confidence": 90})["reason"])
+    assert "50 GL codes" not in gl
 
 
 if __name__ == "__main__":

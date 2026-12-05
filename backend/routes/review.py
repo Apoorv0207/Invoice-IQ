@@ -103,7 +103,7 @@ async def review_invoice(invoice_id: str, payload: ReviewPayload):
         "resumed_graph": resumed,
         "learning_updated": result.get("learning_updated", False),
         "vendor_memory_updated": result.get("vendor_memory_updated", False),
-        "message": f"Invoice {payload.action}d successfully"
+        "message": f"Invoice {result['status']} successfully"
     }
 
 

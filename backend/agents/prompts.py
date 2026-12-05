@@ -57,6 +57,8 @@ Rules:
 - null if field not present
 - line_items always an array (empty [] if none)
 - Dates must be YYYY-MM-DD
+- Numeric dates on these invoices are Indian format DAY/MONTH/YEAR: 05/12/2026 and
+  05-12-2026 mean 5 December 2026 -> 2026-12-05. Never read them as MONTH/DAY.
 """
 
 
@@ -90,6 +92,9 @@ Return this exact structure:
 Rules:
 - All monetary values as plain numbers
 - null if field not present
+- Dates must be YYYY-MM-DD
+- Numeric dates on these invoices are Indian format DAY/MONTH/YEAR: 05/12/2026 and
+  05-12-2026 mean 5 December 2026 -> 2026-12-05. Never read them as MONTH/DAY.
 """
 
 

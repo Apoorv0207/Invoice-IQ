@@ -165,7 +165,7 @@ async def resolve_exceptions(extracted: dict, line_items: list, problems: list[s
             replies.append(types.Part.from_function_response(
                 name=call.name, response={"result": json.loads(json.dumps(result, default=str))}
             ))
-        contents.append(types.Content(role="tool", parts=replies))
+        contents.append(types.Content(role="user", parts=replies))  # Gemini API: user/model only
 
     return {"resolved": False, "po_number": None, "gl_assignments": [], "steps": steps,
             "summary": f"Agent stopped after {len(steps)} tool calls without a resolution."}

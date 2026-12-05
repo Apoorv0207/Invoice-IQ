@@ -5,7 +5,9 @@ Stored per invoice so users can always ask "why did this happen?"
 """
 
 from datetime import datetime
+import config
 from services.mongodb import explainability_col
+from tools.duplicate_detector import DUPLICATE_CANDIDATE_STATUSES
 
 
 async def store_explanations(invoice_id: str, explanations: list):
@@ -36,13 +38,13 @@ def explain_extraction(extracted_data: dict, few_shot_count: int) -> dict:
     field_count = sum(1 for v in extracted_data.values() if v is not None)
 
     reasons = [
-        f"Gemini 2.5 Flash processed the document and returned {field_count} fields",
+        f"{config.GEMINI_MODEL} processed the document and returned {field_count} fields",
         f"Model self-reported confidence: {confidence}%",
     ]
     if few_shot_count > 0:
         reasons.append(f"Used {few_shot_count} historical example(s) from vendor memory for '{vendor}'")
     else:
-        reasons.append(f"No prior examples found for '{vendor}' — cold start extraction")
+        reasons.append("Read without vendor examples (they are added only when a known vendor's first read is below the auto-approve threshold)")
 
     missing = [k for k, v in extracted_data.items()
                if v is None and k in ["vendor_name", "invoice_number", "total_amount", "invoice_date"]]
@@ -87,8 +89,8 @@ def explain_duplicate_check(dup_result: dict) -> dict:
     dup_id = dup_result.get("duplicate_invoice_id")
 
     reasons = [
-        "Hashed invoice_number + vendor_name + total_amount",
-        "Searched across ALL historical approved invoices (cross-batch)"
+        "Matched invoice_number + vendor_name (exact, case-insensitive) + total_amount (±1)",
+        f"Searched all past invoices with status {', '.join(DUPLICATE_CANDIDATE_STATUSES)}"
     ]
     if is_dup:
         reasons.append(f"Matching invoice found with ID: {dup_id}")
@@ -110,14 +112,16 @@ def explain_po_match(po_result: dict) -> dict:
     mismatches = po_result.get("mismatches", [])
     po_num = po_result.get("po_number", "unknown")
 
-    reasons = [f"Searched MongoDB for PO matching PO# '{po_num}'"]
+    reasons = [f"Searched MongoDB for PO matching PO# '{po_num}'" if po_num else "Invoice cites no PO number"]
 
-    if status == "MISSING":
+    if status == "MISSING" and po_num:
         reasons.append("No matching Purchase Order found in database")
         reasons.append("Invoice cannot be verified against a PO")
+    elif status == "MISSING":
+        reasons.append("No PO check performed; confidence is not capped for this")
     elif status == "PASS":
         reasons.append(f"PO {po_num} found and matched")
-        reasons.append(f"All fields within {5}% tolerance threshold ✓")
+        reasons.append(f"All fields within {config.PO_MATCH_TOLERANCE_PERCENT:g}% tolerance threshold ✓")
     else:
         reasons.append(f"PO {po_num} found but {len(mismatches)} field(s) exceeded tolerance")
         for m in mismatches:
@@ -142,8 +146,8 @@ def explain_gl_assignment(line_item_description: str, gl_result: dict) -> dict:
     category = gl_result.get("category", "Unknown")
 
     reasons = [
-        f"Embedded line item description using gemini-embedding-001 (3072 dimensions)",
-        f"Searched MongoDB Atlas Vector Search across 50 GL codes",
+        f"Embedded line item description using {config.EMBEDDING_MODEL}",
+        "Searched the GL code chart with MongoDB Atlas Vector Search",
         f"Semantic similarity score: {confidence}%",
         f"Matched category: {category}",
     ]
