@@ -14,7 +14,7 @@ from routes.po import router as po_router
 
 app = FastAPI(
     title="InvoiceIQ API v2",
-    description="AI-powered invoice processing — LangGraph + Gemini 2.5 Flash",
+    description="AI-powered invoice processing — LangGraph + Gemini Flash-Lite",
     version="2.1.0"
 )
 

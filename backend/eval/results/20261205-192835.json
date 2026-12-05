@@ -1,0 +1,2236 @@
+{
+ "no_memory": {
+  "summary": {
+   "invoices": 30,
+   "field_accuracy": {
+    "vendor_name": 100.0,
+    "invoice_number": 100.0,
+    "invoice_date": 100.0,
+    "subtotal": 100.0,
+    "tax_amount": 100.0,
+    "total_amount": 100.0,
+    "line_count": 100.0
+   },
+   "exact_extraction": 100.0,
+   "exact_first_seen_vendor": 100.0,
+   "exact_repeat_vendor": 100.0,
+   "avg_confidence_first_seen": 98.0,
+   "avg_confidence_repeat": 94.5,
+   "gl_accuracy": 94.8,
+   "gl_accuracy_by_score_band": {
+    "0-80": {
+     "n": 0,
+     "accuracy": null
+    },
+    "80-85": {
+     "n": 40,
+     "accuracy": 92.5
+    },
+    "85-90": {
+     "n": 18,
+     "accuracy": 100.0
+    },
+    "90-100": {
+     "n": 0,
+     "accuracy": null
+    }
+   },
+   "auto_approve_rate": 90.0,
+   "auto_approve_precision": 100.0,
+   "unsafe_auto_approvals": 0,
+   "doc_math_errors_caught": "3/3",
+   "self_correction_runs": 3,
+   "exception_agent_runs": 0,
+   "avg_latency_ms": 7170
+  },
+  "rows": [
+   {
+    "file": "00_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4415,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.9,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.6,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "10_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 2528,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.0,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "20_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5939,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.3,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.3,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 89.8,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "30_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4481,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": false,
+       "score": 81.2,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.9,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 84.2,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "40_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3497,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "50_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4991,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 80.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.3,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 84.8,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "01_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 99,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4405,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.9,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 81.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.6,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "11_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4525,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.0,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "21_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 100,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3903,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "31_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 99,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5018,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": false,
+       "score": 81.2,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.9,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "41_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4534,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "51_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5006,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 84.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "02_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4271,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.9,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "12_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4563,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 80.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "22_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": true,
+    "doc_math_error": true,
+    "status": "review_required",
+    "confidence": 68,
+    "attempts": 2,
+    "agent_ran": false,
+    "latency_ms": 10788,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.8,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "32_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 2963,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.9,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "42_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4724,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 82.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "52_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 47637,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 84.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "03_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": true,
+    "doc_math_error": true,
+    "status": "review_required",
+    "confidence": 68,
+    "attempts": 2,
+    "agent_ran": false,
+    "latency_ms": 9001,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.9,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "13_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5441,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.0,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "23_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4037,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.3,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "33_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4437,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 84.2,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "43_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 26839,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.5,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 82.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "53_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5310,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 80.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "04_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4401,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 83.6,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "14_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3357,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.0,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.5,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 86.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "24_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 6514,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 89.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "34_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 2706,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.9,
+       "by_agent": false
+      },
+      {
+       "correct": false,
+       "score": 81.2,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "44_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": true,
+    "doc_math_error": true,
+    "status": "review_required",
+    "confidence": 69,
+    "attempts": 2,
+    "agent_ran": false,
+    "latency_ms": 9537,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 83.5,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 82.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "54_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5322,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 84.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.3,
+       "by_agent": false
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "memory": {
+  "summary": {
+   "invoices": 30,
+   "field_accuracy": {
+    "vendor_name": 100.0,
+    "invoice_number": 100.0,
+    "invoice_date": 100.0,
+    "subtotal": 100.0,
+    "tax_amount": 100.0,
+    "total_amount": 100.0,
+    "line_count": 100.0
+   },
+   "exact_extraction": 100.0,
+   "exact_first_seen_vendor": 100.0,
+   "exact_repeat_vendor": 100.0,
+   "avg_confidence_first_seen": 98.0,
+   "avg_confidence_repeat": 94.5,
+   "gl_accuracy": 94.8,
+   "gl_accuracy_by_score_band": {
+    "0-80": {
+     "n": 0,
+     "accuracy": null
+    },
+    "80-85": {
+     "n": 40,
+     "accuracy": 92.5
+    },
+    "85-90": {
+     "n": 18,
+     "accuracy": 100.0
+    },
+    "90-100": {
+     "n": 0,
+     "accuracy": null
+    }
+   },
+   "auto_approve_rate": 90.0,
+   "auto_approve_precision": 100.0,
+   "unsafe_auto_approvals": 0,
+   "doc_math_errors_caught": "3/3",
+   "self_correction_runs": 3,
+   "exception_agent_runs": 0,
+   "avg_latency_ms": 7965
+  },
+  "rows": [
+   {
+    "file": "00_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3760,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.9,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.6,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "10_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5927,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.0,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "20_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4568,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.3,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.3,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 89.8,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "30_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3844,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": false,
+       "score": 81.2,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.9,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 84.2,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "40_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3931,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "50_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": false,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 47914,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 80.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.3,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 84.8,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "01_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 99,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 27358,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.9,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 81.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.6,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "11_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4463,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.0,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "21_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3750,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "31_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5263,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": false,
+       "score": 81.2,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.9,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "41_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4553,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "51_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 26971,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 84.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "02_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4557,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.9,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "12_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4157,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 80.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "22_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": true,
+    "doc_math_error": true,
+    "status": "review_required",
+    "confidence": 70,
+    "attempts": 2,
+    "agent_ran": false,
+    "latency_ms": 9019,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.8,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "32_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4967,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.9,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "42_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4115,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 82.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "52_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5677,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 84.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "03_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": true,
+    "doc_math_error": true,
+    "status": "review_required",
+    "confidence": 70,
+    "attempts": 2,
+    "agent_ran": false,
+    "latency_ms": 10108,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.9,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "13_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 2584,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.0,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "23_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4896,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.3,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "33_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 5838,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 84.2,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "43_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3002,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.5,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 82.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "53_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 4273,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 80.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "04_sharma.png",
+    "vendor": "Sharma Stationers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 6275,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 83.6,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "14_technova.png",
+    "vendor": "TechNova IT Solutions Pvt Ltd",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 6394,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 81.0,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.5,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 86.5,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "24_swiftmove.png",
+    "vendor": "SwiftMove Logistics",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3320,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 89.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 89.3,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "34_greenleaf.png",
+    "vendor": "GreenLeaf Caterers",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3923,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 85.9,
+       "by_agent": false
+      },
+      {
+       "correct": false,
+       "score": 81.2,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "44_prime.png",
+    "vendor": "Prime Realty Leasing LLP",
+    "repeat_vendor": true,
+    "doc_math_error": true,
+    "status": "review_required",
+    "confidence": 69.0,
+    "attempts": 2,
+    "agent_ran": false,
+    "latency_ms": 9697,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 83.5,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 82.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 85.1,
+       "by_agent": false
+      }
+     ]
+    }
+   },
+   {
+    "file": "54_brightads.png",
+    "vendor": "BrightAds Media",
+    "repeat_vendor": true,
+    "doc_math_error": false,
+    "status": "auto_approved",
+    "confidence": 98,
+    "attempts": 1,
+    "agent_ran": false,
+    "latency_ms": 3845,
+    "error": null,
+    "score": {
+     "fields": {
+      "vendor_name": true,
+      "invoice_number": true,
+      "invoice_date": true,
+      "subtotal": true,
+      "tax_amount": true,
+      "total_amount": true,
+      "line_count": true
+     },
+     "exact": true,
+     "gl": [
+      {
+       "correct": true,
+       "score": 84.8,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 80.1,
+       "by_agent": false
+      },
+      {
+       "correct": true,
+       "score": 83.3,
+       "by_agent": false
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

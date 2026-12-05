@@ -5,7 +5,9 @@ load_dotenv()
 
 # ─── Gemini ───────────────────────────────────────────────
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+# gemini-2.5-flash was shut down 1 Dec 2026 (Google now routes it here), so name
+# the model that actually runs. Re-run eval/run_eval.py before changing it.
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "gemini-embedding-001")  # 3072 dims
 
 # ─── MongoDB ──────────────────────────────────────────────
@@ -38,6 +40,11 @@ EXCEPTION_AGENT_MAX_STEPS = 6   # tool-call budget for the exception agent
 # Atlas vectorSearchScore for cosine is (1 + cos) / 2, so it lives in 0.5–1.0.
 # Calibrate this with eval/run_eval.py (it prints GL accuracy by score band).
 GL_REVIEW_THRESHOLD = float(os.getenv("GL_REVIEW_THRESHOLD", "80"))
+# A near-tie between the top two codes is as uncertain as a low score: the eval's
+# only GL misses were "Office cleaning" at 81.2 (Repairs) vs 81.1 (Housekeeping).
+# ponytail: 0.5 sits between that 0.1 miss and the smallest correct margin (0.9) over
+# 19 synthetic descriptions; 2.0 sent 19/30 invoices to review. Recalibrate on real data.
+GL_MARGIN = float(os.getenv("GL_MARGIN", "0.5"))
 
 # ─── PO Matching ─────────────────────────────────────────
 PO_MATCH_TOLERANCE_PERCENT = 5.0   # 5% variance allowed before flagging

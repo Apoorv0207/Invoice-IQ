@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11+-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-green)
 ![LangGraph](https://img.shields.io/badge/LangGraph-checkpointed%20agent-purple)
-![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-orange)
+![Gemini](https://img.shields.io/badge/Gemini-3.5%20Flash--Lite-orange)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas%20Vector%20Search-success)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
@@ -79,7 +79,26 @@ GL accuracy by similarity-score band (use this to calibrate
 auto-approvals, self-correction and exception-agent runs, and latency. Results
 are saved to `eval/results/`.
 
-**Results:** _not run yet — run the eval and paste the summary table here._
+**Results (5 Dec 2026, `gemini-3.5-flash-lite`, real Gemini + Atlas + Redis,
+calls paced under the free tier's 15 requests/min):**
+
+| Metric | Before fixes | After fixes |
+|---|---|---|
+| Field extraction (exact, all 7 fields) | 100% | 100% |
+| GL accuracy (58 lines) | 94.8% | 100% |
+| Fully correct (fields + GL) | 90% | 100% |
+| Auto-approve rate | 90% | 80% |
+| Unsafe auto-approvals (wrong field or GL, or printed error) | 3 | 0 |
+| Printed math errors caught | 3/3 | 3/3 |
+| Exception-agent runs | 0 | 3 |
+
+"Before" auto-approved 3 invoices whose "Office cleaning" line scored 81.2 for
+the wrong code vs 81.1 for the right one. The fixes: a top-2 margin rule
+(`GL_MARGIN`), and the exception agent may only attach a PO when the problem was
+a PO. Memory and no-memory modes scored the same (first reads were already
+confident, so vendor memory never triggered). Measured cost: ~1.4 Gemini calls,
+~$0.0016 per invoice at paid-tier prices. Synthetic data: treat these as
+pipeline checks, not real-world accuracy.
 
 ## Tech stack
 
@@ -88,7 +107,7 @@ are saved to `eval/results/`.
 | Frontend | React, Vite, TailwindCSS (Vercel) |
 | Backend | FastAPI, async background tasks (Render) |
 | Workflow | LangGraph (conditional edges, `interrupt`, MongoDB checkpointer) |
-| LLM | Gemini 2.5 Flash via `google-genai` (async, JSON mode, function calling) |
+| LLM | Gemini 3.5 Flash-Lite via `google-genai` (async, JSON mode, function calling) |
 | Embeddings | `gemini-embedding-001` (3072 dims), cached in Redis |
 | Retrieval | MongoDB Atlas Vector Search (49 GL codes, cosine) |
 | Database | MongoDB Atlas |
@@ -151,8 +170,9 @@ npm run dev
 | `MONGODB_URI` | yes | Atlas connection string (Network Access must allow your host; Render free tier needs `0.0.0.0/0`) |
 | `MONGODB_DB_NAME` | no | default `invoiceiq` |
 | `REDIS_URL` | no | embedding cache; everything works without it |
-| `GEMINI_MODEL` | no | default `gemini-2.5-flash` |
+| `GEMINI_MODEL` | no | default `gemini-3.5-flash-lite` (`gemini-2.5-flash` was shut down 1 Dec 2026) |
 | `GL_REVIEW_THRESHOLD` | no | default `80`; vector score below this sends the line to the exception agent |
+| `GL_MARGIN` | no | default `0.5`; top two GL codes closer than this also go to the exception agent |
 | `FRONTEND_URL` | no | CORS origin |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | no | set `LANGSMITH_TRACING=true` to trace every graph run, Gemini call and agent tool call |
 

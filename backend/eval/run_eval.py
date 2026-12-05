@@ -68,7 +68,9 @@ def score_invoice(pred: dict, gt: dict) -> dict:
          "by_agent": i < len(pred_items) and pred_items[i].get("gl_source") == "exception_agent"}
         for i, it in enumerate(gt["line_items"])
     ]
-    return {"fields": fields, "exact": all(fields.values()), "gl": gl}
+    exact = all(fields.values())
+    # "correct" = what an approver would post: every field AND every GL code right.
+    return {"fields": fields, "exact": exact, "gl": gl, "correct": exact and all(g["correct"] for g in gl)}
 
 
 def summarize(rows: list) -> dict:
@@ -95,10 +97,13 @@ def summarize(rows: list) -> dict:
         "avg_confidence_repeat": round(sum(r["confidence"] for r in repeat) / len(repeat), 1) if repeat else None,
         "gl_accuracy": pct(sum(g["correct"] for g in gl), len(gl)),
         "gl_accuracy_by_score_band": bands,
+        "fully_correct": pct(sum(r["score"]["correct"] for r in rows), n),
         "auto_approve_rate": pct(len(auto), n),
-        # The number that matters: of what we auto-approved, how much was fully right?
-        "auto_approve_precision": pct(sum(r["score"]["exact"] for r in auto), len(auto)),
-        "unsafe_auto_approvals": sum(1 for r in auto if not r["score"]["exact"] or r["doc_math_error"]),
+        # The number that matters: of what we auto-approved, how much was fully right
+        # (fields AND GL codes)? The fields-only figure is kept for comparison.
+        "auto_approve_precision": pct(sum(r["score"]["correct"] for r in auto), len(auto)),
+        "auto_approve_precision_fields_only": pct(sum(r["score"]["exact"] for r in auto), len(auto)),
+        "unsafe_auto_approvals": sum(1 for r in auto if not r["score"]["correct"] or r["doc_math_error"]),
         "doc_math_errors_caught": f'{sum(1 for r in rows if r["doc_math_error"] and r["status"] != "auto_approved")}'
                                   f'/{sum(1 for r in rows if r["doc_math_error"])}',
         "self_correction_runs": sum(1 for r in rows if r["attempts"] > 1),

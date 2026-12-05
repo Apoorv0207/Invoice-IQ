@@ -18,7 +18,11 @@ _client = None
 def client() -> genai.Client:
     global _client
     if _client is None:
-        _client = genai.Client(api_key=config.GEMINI_API_KEY)
+        # Retry rate limits (free tier: 15 req/min) and transient 5xx with backoff:
+        # waits ~5, 10, 20, 40 s. Runs in the background task, so the wait is fine.
+        _client = genai.Client(api_key=config.GEMINI_API_KEY, http_options=types.HttpOptions(
+            retry_options=types.HttpRetryOptions(
+                attempts=5, initial_delay=5, max_delay=60, http_status_codes=[429, 500, 503, 504])))
     return _client
 
 

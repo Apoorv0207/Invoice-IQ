@@ -57,8 +57,13 @@ async def gl_candidates(description: str, k: int = 3) -> list[dict]:
 
 
 async def assign_gl_code(line_item_description: str) -> dict:
-    best = await gl_candidates(line_item_description, k=1)
-    return best[0] if best else UNCLASSIFIED
+    top = await gl_candidates(line_item_description, k=2)
+    if not top:
+        return UNCLASSIFIED
+    runner_up = top[1] if len(top) > 1 else None
+    return {**top[0],
+            "margin": round(top[0]["confidence"] - runner_up["confidence"], 1) if runner_up else None,
+            "runner_up": runner_up["gl_code"] if runner_up else None}
 
 
 async def assign_gl_codes_batch(line_items: list) -> list:
@@ -68,6 +73,7 @@ async def assign_gl_codes_batch(line_items: list) -> list:
             return item
         gl = await assign_gl_code(item["description"])
         return {**item, "gl_code": gl["gl_code"], "gl_description": gl["gl_description"],
-                "gl_confidence": gl["confidence"], "gl_category": gl["category"]}
+                "gl_confidence": gl["confidence"], "gl_category": gl["category"],
+                "gl_margin": gl.get("margin"), "gl_runner_up": gl.get("runner_up")}
 
     return list(await asyncio.gather(*(enrich(i) for i in line_items)))

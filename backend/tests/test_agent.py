@@ -159,6 +159,33 @@ async def test_low_gl_runs_exception_agent_and_caps_confidence():
     assert any(e["decision"] == "Exception Agent" for e in r["explanations"])
 
 
+async def test_gl_near_tie_goes_to_agent():
+    import tools.gl_assigner as gla
+    async def tie(description, k=3):  # the eval's real miss: 81.2 vs 81.1
+        return [{"gl_code": "5007", "gl_description": "Repairs & Maintenance", "category": "Opex", "confidence": 81.2},
+                {"gl_code": "5014", "gl_description": "Housekeeping & Security", "category": "Opex", "confidence": 81.1}][:k]
+    orig, gla.gl_candidates = gla.gl_candidates, tie
+    try:
+        [item] = await gla.assign_gl_codes_batch([{"description": "Office cleaning service (monthly)"}])
+    finally:
+        gla.gl_candidates = orig
+    assert item["gl_margin"] == 0.1 and item["gl_runner_up"] == "5014", item
+    problems = ea.find_problems({}, {"po_status": "PASS"}, [item])
+    assert len(problems) == 1 and "too close to call" in problems[0], problems
+    assert not ea.find_problems({}, {"po_status": "PASS"}, [{**item, "gl_margin": 6.0}])
+
+
+async def test_agent_cannot_attach_po_for_gl_only_problem():
+    f = Fakes([GOOD], gl_conf=60).install()  # GL problem only; invoice cites no PO
+    async def resolve(data, items, problems):
+        return {"resolved": True, "po_number": "PO-OTHER", "summary": "linked a PO", "steps": [],
+                "gl_assignments": []}
+    ia.resolve_exceptions = resolve
+    _, r = await run(f, "t8b")
+    assert r["po_result"]["po_number"] is None and not r["po_result"].get("resolved_by_agent"), r["po_result"]
+    assert r["final_status"] == "flagged", r["final_status"]  # capped at 94, not the PO cap of 70
+
+
 async def test_extraction_error_then_reject():
     f = Fakes([GOOD], extract_error="boom").install()
     agent, r = await run(f, "t9")
@@ -241,6 +268,12 @@ def test_eval_scoring():
            "confidence": 96, "attempts": 1, "agent_ran": False, "latency_ms": 10}
     summary = summarize([row])
     assert summary["gl_accuracy"] == 50.0 and summary["unsafe_auto_approvals"] == 1
+    # Fields right but one GL code wrong: not "correct", so an auto-approval of it is unsafe.
+    assert not s["correct"]
+    clean = {**row, "doc_math_error": False}
+    summary = summarize([clean])
+    assert summary["auto_approve_precision_fields_only"] == 100.0
+    assert summary["auto_approve_precision"] == 0.0 and summary["unsafe_auto_approvals"] == 1
 
 
 def test_rate_limit():

@@ -199,7 +199,11 @@ async def node_resolve_exceptions(state: InvoiceAgentState) -> dict:
 
     update = {"enriched_line_items": items, "exception_result": result}
     current_po = ((state.get("po_result") or {}).get("po_number") or "").lower()
-    if result.get("po_number") and result["po_number"].lower() != current_po:
+    # Only take a PO from the agent when it was asked to fix a PO problem. Given only
+    # GL problems, it once linked the vendor's unrelated PO to an invoice citing none.
+    po_status = (state.get("po_result") or {}).get("po_status")
+    po_problem = po_status == "FLAGGED" or (po_status == "MISSING" and data.get("po_number"))
+    if po_problem and result.get("po_number") and result["po_number"].lower() != current_po:
         po_result = await _match(data, result["po_number"])
         po_result["resolved_by_agent"] = True
         update["po_result"] = po_result

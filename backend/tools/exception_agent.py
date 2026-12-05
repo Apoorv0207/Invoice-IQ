@@ -115,6 +115,12 @@ def find_problems(extracted: dict, po_result: dict, line_items: list) -> list[st
                 f"Line {i} '{item['description']}': best GL match {item.get('gl_code')} "
                 f"({item.get('gl_description')}) scored only {item.get('gl_confidence')}."
             )
+        elif item.get("description") and item.get("gl_margin") is not None and item["gl_margin"] < config.GL_MARGIN:
+            problems.append(
+                f"Line {i} '{item['description']}': best GL match {item.get('gl_code')} "
+                f"({item.get('gl_description')}) is only {item['gl_margin']} points ahead of "
+                f"{item.get('gl_runner_up')}; too close to call."
+            )
     return problems
 
 

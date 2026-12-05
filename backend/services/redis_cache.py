@@ -25,7 +25,7 @@ async def get_redis():
         # Validate URL scheme before trying to connect
         if not any(config.REDIS_URL.startswith(s) for s in ("redis://", "rediss://", "unix://")):
             print(
-                f"⚠️  Invalid REDIS_URL format: '{config.REDIS_URL}'\n"
+                f"⚠️  Invalid REDIS_URL format (value not shown: it holds the password)\n"
                 f"    Must start with redis://, rediss://, or unix://\n"
                 f"    Example: redis://default:password@host:port\n"
                 f"    Redis features disabled — fix .env to enable caching."
