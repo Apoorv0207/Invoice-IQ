@@ -1,5 +1,4 @@
 from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo import MongoClient
 import config
 
 _async_client: AsyncIOMotorClient = None
@@ -14,11 +13,6 @@ def get_async_db():
     return _async_db
 
 
-def get_sync_db():
-    client = MongoClient(config.MONGODB_URI)
-    return client[config.MONGODB_DB_NAME]
-
-
 def invoices_col():
     return get_async_db()[config.INVOICES_COLLECTION]
 
@@ -27,9 +21,6 @@ def gl_codes_col():
 
 def corrections_col():
     return get_async_db()[config.CORRECTIONS_COLLECTION]
-
-def vendor_prompts_col():
-    return get_async_db()[config.VENDOR_PROMPTS_COLLECTION]
 
 def vendor_memory_col():
     return get_async_db()[config.VENDOR_MEMORY_COLLECTION]

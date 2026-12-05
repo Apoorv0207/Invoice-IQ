@@ -7,6 +7,8 @@ Three outcomes:
 - MISSING: no matching PO found in database
 """
 
+import re
+
 from services.mongodb import po_col
 import config
 
@@ -33,7 +35,8 @@ async def match_po(
             "po_id": None,
             "po_number": po_number,
             "mismatches": [],
-            "summary": f"No PO found matching PO# '{po_number}' for vendor '{vendor_name}'"
+            "summary": (f"No PO found matching PO# '{po_number}' for vendor '{vendor_name}'"
+                        if po_number else "Invoice cites no PO number")
         }
 
     # ─── Step 2: Compare fields ───────────────────────────
@@ -125,19 +128,16 @@ async def match_po(
 
 
 async def _find_po(po_number: str, vendor_name: str) -> dict | None:
-    """Find PO by PO number, with vendor name as secondary filter."""
+    """Find the PO the invoice cites, by PO number only."""
     col = po_col()
 
     # Try exact PO number match first
     if po_number:
-        po = await col.find_one({"po_number": {"$regex": f"^{po_number}$", "$options": "i"}})
+        po = await col.find_one({"po_number": {"$regex": f"^{re.escape(po_number.strip())}$", "$options": "i"}})
         if po:
             return po
 
-    # Try vendor match if no PO number
-    if vendor_name:
-        po = await col.find_one({"vendor_name": {"$regex": vendor_name[:10], "$options": "i"}})
-        if po:
-            return po
-
+    # No vendor-name fallback: picking "some PO from this vendor" flagged
+    # invoices against the wrong PO. A cited PO that isn't found stays MISSING
+    # and the exception agent searches by vendor with validation.
     return None

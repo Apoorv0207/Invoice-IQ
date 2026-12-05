@@ -5,7 +5,7 @@ import InvoiceTable from '../components/InvoiceTable'
 import AnalyticsDashboard from '../components/AnalyticsDashboard'
 import { useInvoices } from '../hooks/useInvoices'
 import { exportBatchCsv, uploadPO } from '../utils/api'
-import { Zap, AlertTriangle, CheckCircle } from 'lucide-react'
+import { Zap, AlertTriangle, CheckCircle, Loader } from 'lucide-react'
 
 function StatCard({ label, value, icon: Icon, color }) {
   return (
@@ -35,7 +35,7 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState('Invoices')
   const [poUploading, setPOUploading] = useState(false)
   const [poMessage, setPOMessage] = useState(null)
-  const { invoices, stats, loading, refetch } = useInvoices(statusFilter)
+  const { invoices, stats, loading, error, waking, loadedOnce, refetch } = useInvoices(statusFilter)
 
   const handlePOUpload = async (e) => {
     const file = e.target.files[0]
@@ -70,7 +70,7 @@ export default function Dashboard() {
             {poUploading ? 'Uploading PO...' : 'Upload PO'}
             <input type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png" onChange={handlePOUpload} />
           </label>
-          <button onClick={() => exportBatchCsv('approved')} className="btn-ghost flex items-center gap-1.5 text-xs">
+          <button onClick={() => exportBatchCsv()} className="btn-ghost flex items-center gap-1.5 text-xs">
             <Download size={13} /> Export Approved
           </button>
         </div>
@@ -81,6 +81,18 @@ export default function Dashboard() {
           poMessage.type === 'success' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'
         }`}>
           {poMessage.text}
+        </div>
+      )}
+
+      {waking && (
+        <div className="mx-6 mt-3 text-sm px-3 py-2 rounded-lg bg-amber-500/10 text-amber-300 flex items-center gap-2">
+          <Loader size={14} className="animate-spin" />
+          Waking up the server — the free-tier backend sleeps when idle, so the first load can take up to a minute.
+        </div>
+      )}
+      {error && !waking && !loadedOnce && (
+        <div className="mx-6 mt-3 text-sm px-3 py-2 rounded-lg bg-red-500/10 text-red-400">
+          Couldn't reach the backend ({error}). Please try again in a few minutes.
         </div>
       )}
 
@@ -135,7 +147,7 @@ export default function Dashboard() {
                   ))}
                 </div>
               </div>
-              {loading
+              {(loading || waking) && !loadedOnce
                 ? <div className="text-center py-12 text-slate-600 text-sm">Loading...</div>
                 : <InvoiceTable invoices={invoices} />
               }

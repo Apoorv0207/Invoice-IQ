@@ -1,5 +1,4 @@
 import redis.asyncio as aioredis
-import json
 import config
 
 _redis_client = None
@@ -53,41 +52,6 @@ async def get_redis():
             return None
 
     return _redis_client
-
-
-# ─── Vendor Schema Cache ──────────────────────────────────
-async def get_vendor_schema(vendor_name: str) -> dict | None:
-    r = await get_redis()
-    if not r:
-        return None
-    try:
-        key = f"vendor_schema:{vendor_name.lower().strip().replace(' ', '_')}"
-        cached = await r.get(key)
-        return json.loads(cached) if cached else None
-    except Exception:
-        return None
-
-
-async def set_vendor_schema(vendor_name: str, schema: dict):
-    r = await get_redis()
-    if not r:
-        return
-    try:
-        key = f"vendor_schema:{vendor_name.lower().strip().replace(' ', '_')}"
-        await r.set(key, json.dumps(schema), ex=config.REDIS_VENDOR_CACHE_TTL)
-    except Exception:
-        pass
-
-
-async def invalidate_vendor_schema(vendor_name: str):
-    r = await get_redis()
-    if not r:
-        return
-    try:
-        key = f"vendor_schema:{vendor_name.lower().strip().replace(' ', '_')}"
-        await r.delete(key)
-    except Exception:
-        pass
 
 
 # ─── Processing Status Cache ──────────────────────────────

@@ -7,6 +7,7 @@ New (CORRECT): Known vendor → fetch examples → build few-shot prompt → run
 This keeps accuracy high even when vendor invoice layouts change.
 """
 
+import json
 from datetime import datetime
 from services.mongodb import vendor_memory_col
 import config
@@ -97,24 +98,26 @@ def _normalize(vendor_name: str) -> str:
     return vendor_name.lower().strip().replace(" ", "_")
 
 
+FEW_SHOT_FIELDS = ("vendor_name", "invoice_number", "invoice_date", "subtotal",
+                   "tax_rate", "tax_amount", "total_amount", "line_items")
+
+
 def build_few_shot_section(examples: list) -> str:
     """
-    Converts stored examples into a few-shot text block
-    to inject into the Gemini extraction prompt.
+    Verified past extractions for this vendor, as few-shot context. They teach
+    the vendor's conventions (name spelling, invoice-number format, how line
+    items are split) — the values themselves belong to other invoices.
     """
     if not examples:
         return ""
-
-    lines = ["HISTORICAL EXAMPLES FOR THIS VENDOR (use as reference):"]
+    lines = ["VERIFIED PAST EXTRACTIONS FOR THIS VENDOR (follow the same conventions;"
+             " the values below are from OTHER invoices — read this one's values from the document):"]
     for i, ex in enumerate(examples, 1):
-        hint = ex.get("invoice_hint", "")
         ext = ex.get("correct_extraction", {})
-        lines.append(f"\nExample {i}:")
-        if hint:
-            lines.append(f"  Invoice context: {hint}")
-        lines.append(f"  Correct vendor_name: {ext.get('vendor_name', '')}")
-        lines.append(f"  Correct invoice_number format: {ext.get('invoice_number', '')}")
-        lines.append(f"  Correct total_amount: {ext.get('total_amount', '')}")
-        lines.append(f"  Correct tax_rate: {ext.get('tax_rate', '')}")
-
+        compact = {k: ext.get(k) for k in FEW_SHOT_FIELDS if ext.get(k) is not None}
+        compact["line_items"] = [
+            {k: it.get(k) for k in ("description", "quantity", "unit_price", "total")}
+            for it in compact.get("line_items", [])
+        ]
+        lines.append(f"Example {i}: {json.dumps(compact, ensure_ascii=False, default=str)}")
     return "\n".join(lines)

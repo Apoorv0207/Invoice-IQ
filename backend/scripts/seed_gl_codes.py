@@ -2,13 +2,9 @@
 Seed Script — Run once to populate GL codes in MongoDB with embeddings.
 Usage: python scripts/seed_gl_codes.py
 
-Creates 50 common GL codes used in Indian accounting (Tally-compatible).
-After seeding, create the Atlas Vector Search index manually:
-  Collection: gl_codes
-  Field: embedding
-  Dimensions: 3072
-  Similarity: cosine
-  Index name: gl_code_vector_index
+Creates 50 common GL codes used in Indian accounting (Tally-compatible),
+then creates the Atlas Vector Search index (gl_code_vector_index: embedding,
+3072 dims, cosine) if it doesn't exist yet.
 """
 
 import sys
@@ -18,12 +14,13 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dotenv import load_dotenv
 load_dotenv()
 
-import google.generativeai as genai
+from google.genai import types
 from pymongo import MongoClient
+from pymongo.operations import SearchIndexModel
 import config
 import time
 
-genai.configure(api_key=config.GEMINI_API_KEY)
+from services.gemini import client
 
 GL_CODES = [
     # ─── Assets ──────────────────────────────────────────
@@ -92,59 +89,49 @@ GL_CODES = [
 
 
 def embed_text(text: str) -> list:
-    """Generate embedding using Gemini gemini-embedding-001 (3072 dims)."""
-    result = genai.embed_content(
+    """Generate embedding using gemini-embedding-001 (3072 dims)."""
+    result = client().models.embed_content(
         model=config.EMBEDDING_MODEL,
-        content=text,
-        task_type="retrieval_document"
+        contents=text,
+        config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
     )
-    return result["embedding"]
+    return result.embeddings[0].values
+
+
+def ensure_vector_index(col, dims: int):
+    existing = {ix["name"] for ix in col.list_search_indexes()}
+    if config.GL_VECTOR_INDEX in existing:
+        print(f"✅ Vector index '{config.GL_VECTOR_INDEX}' already exists")
+        return
+    col.create_search_index(SearchIndexModel(
+        name=config.GL_VECTOR_INDEX,
+        type="vectorSearch",
+        definition={"fields": [{"type": "vector", "path": "embedding",
+                                "numDimensions": dims, "similarity": "cosine"}]},
+    ))
+    print(f"✅ Created vector index '{config.GL_VECTOR_INDEX}' ({dims} dims) — Atlas builds it in ~1 min")
 
 
 def seed_gl_codes():
     print("🌱 Seeding GL codes into MongoDB...")
-    client = MongoClient(config.MONGODB_URI)
-    db = client[config.MONGODB_DB_NAME]
-    col = db[config.GL_CODES_COLLECTION]
+    mongo = MongoClient(config.MONGODB_URI)
+    col = mongo[config.MONGODB_DB_NAME][config.GL_CODES_COLLECTION]
 
-    # Clear existing
     col.delete_many({})
-    print(f"🗑️  Cleared existing GL codes")
+    print("🗑️  Cleared existing GL codes")
 
-    seeded = 0
+    dims = 0
     for gl in GL_CODES:
-        # Build rich text for embedding
-        embed_text_content = (
-            f"{gl['description']} {gl['category']} "
-            f"{' '.join(gl['keywords'])}"
-        )
-
+        text = f"{gl['description']} {gl['category']} {' '.join(gl['keywords'])}"
         print(f"  Embedding: {gl['code']} - {gl['description']}...")
-        embedding = embed_text(embed_text_content)
+        embedding = embed_text(text)
+        dims = len(embedding)
+        col.insert_one({**gl, "embedding": embedding})
+        time.sleep(0.7)  # free tier: ~100 embedding requests/min
 
-        doc = {
-            "code": gl["code"],
-            "description": gl["description"],
-            "category": gl["category"],
-            "keywords": gl["keywords"],
-            "embedding": embedding
-        }
-
-        col.insert_one(doc)
-        seeded += 1
-
-        # Rate limit: gemini-embedding-001 free tier = 100 req/min
-        time.sleep(0.7)
-
-    print(f"\n✅ Seeded {seeded} GL codes successfully!")
-    print("\n⚠️  NEXT STEP: Create Vector Search Index in MongoDB Atlas UI:")
-    print("   Collection: gl_codes")
-    print("   Field: embedding")
-    print("   Dimensions: 3072")
-    print("   Similarity: cosine")
-    print("   Index name: gl_code_vector_index")
-
-    client.close()
+    print(f"\n✅ Seeded {len(GL_CODES)} GL codes")
+    ensure_vector_index(col, dims)
+    mongo.close()
 
 
 if __name__ == "__main__":

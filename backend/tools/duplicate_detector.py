@@ -5,7 +5,10 @@ Flags before any posting — not after.
 """
 
 import hashlib
+import re
 from services.mongodb import invoices_col
+
+DUPLICATE_CANDIDATE_STATUSES = ["auto_approved", "approved", "flagged", "review_required"]
 
 
 def _generate_invoice_hash(
@@ -52,7 +55,7 @@ async def check_duplicate(
     if invoice_number:
         query["extracted_data.invoice_number"] = invoice_number.strip()
     if vendor_name:
-        query["extracted_data.vendor_name"] = {"$regex": vendor_name.strip(), "$options": "i"}
+        query["extracted_data.vendor_name"] = {"$regex": f"^{re.escape(vendor_name.strip())}$", "$options": "i"}
     if total_amount:
         # Allow ±1 rupee tolerance for total match
         query["extracted_data.total_amount"] = {
@@ -68,8 +71,12 @@ async def check_duplicate(
         except Exception:
             pass
 
-    # Only check against approved/auto_approved invoices
-    query["status"] = {"$in": ["auto_approved", "approved"]}
+    # Compare against everything except rejected ones: a pending (flagged /
+    # review_required) copy is still a duplicate. Invoices still processing
+    # have no extracted_data yet, so they can't match.
+    # ponytail: two copies processed at the same moment can both pass; a unique
+    # dedupe_key index is the race-proof fix.
+    query["status"] = {"$in": DUPLICATE_CANDIDATE_STATUSES}
 
     existing = await col.find_one(query)
 
@@ -80,7 +87,7 @@ async def check_duplicate(
             "duplicate_invoice_id": dup_id,
             "detail": (
                 f"Duplicate detected! Invoice '{invoice_number}' from '{vendor_name}' "
-                f"was already posted (ID: {dup_id})"
+                f"already exists with status '{existing.get('status')}' (ID: {dup_id})"
             )
         }
 

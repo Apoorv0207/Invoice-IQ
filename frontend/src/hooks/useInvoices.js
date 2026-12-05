@@ -6,9 +6,14 @@ export function useInvoices(statusFilter = null) {
   const [stats, setStats] = useState({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  // Render's free tier sleeps when idle: the first request can take ~1 min.
+  const [waking, setWaking] = useState(false)
+  const loadedOnce = useRef(false)
+  const wakeRetries = useRef(0)
   const intervalRef = useRef(null)
 
   const fetchAll = useCallback(async () => {
+    const slowTimer = loadedOnce.current ? null : setTimeout(() => setWaking(true), 4000)
     try {
       setLoading(true)
       const [invData, statsData] = await Promise.all([
@@ -18,6 +23,9 @@ export function useInvoices(statusFilter = null) {
       const fetchedInvoices = invData.invoices || []
       setInvoices(fetchedInvoices)
       setStats(statsData)
+      loadedOnce.current = true
+      setWaking(false)
+      setError(null)
 
       // Check if any invoice is still processing
       const hasProcessing = fetchedInvoices.some(inv => inv.status === 'processing')
@@ -36,7 +44,16 @@ export function useInvoices(statusFilter = null) {
       }
     } catch (err) {
       setError(err.message)
+      // Server still waking up: keep retrying for ~2 minutes before giving up.
+      if (!loadedOnce.current && wakeRetries.current < 24) {
+        wakeRetries.current += 1
+        setWaking(true)
+        setTimeout(fetchAll, 5000)
+      } else {
+        setWaking(false)
+      }
     } finally {
+      clearTimeout(slowTimer)
       setLoading(false)
     }
   }, [statusFilter])
@@ -51,7 +68,7 @@ export function useInvoices(statusFilter = null) {
     }
   }, [fetchAll])
 
-  return { invoices, stats, loading, error, refetch: fetchAll }
+  return { invoices, stats, loading, error, waking, loadedOnce: loadedOnce.current, refetch: fetchAll }
 }
 
 export function useInvoice(id) {

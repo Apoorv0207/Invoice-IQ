@@ -1,106 +1,73 @@
 """
 GL Code Assigner — RAG-based semantic GL code assignment.
-Uses gemini-embedding-001 to embed line item descriptions (3072 dims),
-then searches MongoDB Atlas Vector Search for closest GL code.
+Embeds line item descriptions with gemini-embedding-001 (3072 dims), cached in
+Redis, then searches MongoDB Atlas Vector Search for the closest GL codes.
 """
 
-import google.generativeai as genai
+import asyncio
+import hashlib
+import json
+
 import config
+from services.gemini import embed
 from services.mongodb import gl_codes_col
+from services.redis_cache import get_redis
 
-genai.configure(api_key=config.GEMINI_API_KEY)
+UNCLASSIFIED = {"gl_code": "9999", "gl_description": "Unclassified", "confidence": 0, "category": "Unknown"}
 
 
-async def embed_text(text: str) -> list:
-    """Generate embedding for a text using gemini-embedding-001 (3072 dims)."""
-    result = genai.embed_content(
-        model=config.EMBEDDING_MODEL,
-        content=text,
-        task_type="retrieval_query"
-    )
-    return result["embedding"]
+async def embed_cached(text: str) -> list:
+    """Embedding with a Redis cache — repeat vendors send the same descriptions."""
+    key = "emb:" + hashlib.sha1(f"{config.EMBEDDING_MODEL}:{text}".encode()).hexdigest()
+    r = await get_redis()
+    if r:
+        try:
+            if hit := await r.get(key):
+                return json.loads(hit)
+        except Exception:
+            pass
+    emb = await embed(text)
+    if r:
+        try:
+            await r.set(key, json.dumps(emb), ex=config.EMBEDDING_CACHE_TTL)
+        except Exception:
+            pass
+    return emb
+
+
+async def gl_candidates(description: str, k: int = 3) -> list[dict]:
+    """Top-k GL codes by vector similarity. Score is Atlas vectorSearchScore × 100."""
+    pipeline = [
+        {"$vectorSearch": {
+            "index": config.GL_VECTOR_INDEX,
+            "path": "embedding",
+            "queryVector": await embed_cached(description),
+            "numCandidates": max(20, k * 10),
+            "limit": k,
+        }},
+        {"$project": {"_id": 0, "code": 1, "description": 1, "category": 1,
+                      "score": {"$meta": "vectorSearchScore"}}},
+    ]
+    results = await gl_codes_col().aggregate(pipeline).to_list(k)
+    return [
+        {"gl_code": r.get("code"), "gl_description": r.get("description"),
+         "category": r.get("category"), "confidence": round(r.get("score", 0) * 100, 1)}
+        for r in results
+    ]
 
 
 async def assign_gl_code(line_item_description: str) -> dict:
-    """
-    Semantically assigns a GL code to a line item description.
-    Uses MongoDB Atlas Vector Search (cosine similarity).
-    
-    Returns:
-        {
-            "gl_code": str,
-            "gl_description": str,
-            "confidence": float (0-100),
-            "category": str
-        }
-    """
-    col = gl_codes_col()
-
-    # Generate embedding for the line item
-    query_embedding = await embed_text(line_item_description)
-
-    # Atlas Vector Search query
-    # NOTE: You must create the vector search index in Atlas UI first
-    # Index name: gl_code_vector_index
-    # Field: embedding, Dimensions: 3072, Similarity: cosine
-    pipeline = [
-        {
-            "$vectorSearch": {
-                "index": "gl_code_vector_index",
-                "path": "embedding",
-                "queryVector": query_embedding,
-                "numCandidates": 20,
-                "limit": 1
-            }
-        },
-        {
-            "$project": {
-                "code": 1,
-                "description": 1,
-                "category": 1,
-                "score": {"$meta": "vectorSearchScore"}
-            }
-        }
-    ]
-
-    results = await col.aggregate(pipeline).to_list(1)
-
-    if not results:
-        return {
-            "gl_code": "9999",
-            "gl_description": "Unclassified",
-            "confidence": 0,
-            "category": "Unknown"
-        }
-
-    best = results[0]
-    # Convert cosine similarity score (0-1) to confidence percentage
-    confidence = round(best.get("score", 0) * 100, 1)
-
-    return {
-        "gl_code": best.get("code"),
-        "gl_description": best.get("description"),
-        "confidence": confidence,
-        "category": best.get("category")
-    }
+    best = await gl_candidates(line_item_description, k=1)
+    return best[0] if best else UNCLASSIFIED
 
 
 async def assign_gl_codes_batch(line_items: list) -> list:
-    """
-    Assign GL codes to all line items in an invoice.
-    Returns line_items with gl_code, gl_description, gl_confidence added.
-    """
-    enriched = []
-    for item in line_items:
-        description = item.get("description", "")
-        if description:
-            gl_result = await assign_gl_code(description)
-            enriched.append({
-                **item,
-                "gl_code": gl_result["gl_code"],
-                "gl_description": gl_result["gl_description"],
-                "gl_confidence": gl_result["confidence"]
-            })
-        else:
-            enriched.append(item)
-    return enriched
+    """Assign GL codes to all line items in parallel."""
+    async def enrich(item: dict) -> dict:
+        if not item.get("description"):
+            return item
+        gl = await assign_gl_code(item["description"])
+        return {**item, "gl_code": gl["gl_code"], "gl_description": gl["gl_description"],
+                "gl_confidence": gl["confidence"], "gl_category": gl["category"]}
+
+    return list(await asyncio.gather(*(enrich(i) for i in line_items)))

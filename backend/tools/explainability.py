@@ -184,3 +184,39 @@ def explain_confidence_routing(score: float, status: str, flagged_fields: list, 
         "confidence": round(score / 100, 2),
         "reason": reasons
     }
+
+
+def explain_self_correction(attempts: int, feedback_history: list, math_valid: bool) -> dict:
+    """Explain the extract → validate → re-extract loop."""
+    reasons = [f"Extraction ran {attempts} time(s)"]
+    for i, fb in enumerate(feedback_history, 1):
+        reasons.append(f"Retry {i} feedback: {fb[:300]}")
+    reasons.append(
+        "Math passed after self-correction" if math_valid
+        else "Math still fails with the same printed values — likely an error on the document itself"
+    )
+    return {
+        "decision": "Self-Correction",
+        "output": "Corrected" if math_valid else "Kept printed values",
+        "confidence": 1.0 if math_valid else 0.5,
+        "reason": reasons,
+    }
+
+
+def explain_exception_agent(problems: list, result: dict) -> dict:
+    """Explain what the exception agent investigated and proposed."""
+    reasons = [f"Problem: {p}" for p in problems]
+    for s in result.get("steps", []):
+        reasons.append(f"Tool {s['tool']}({', '.join(f'{k}={v}' for k, v in s['args'].items())}) → {s['returned']}")
+    if result.get("po_number"):
+        reasons.append(f"Proposed PO: {result['po_number']}")
+    for a in result.get("gl_assignments", []):
+        reasons.append(f"Line {a['line_index']}: GL {a['gl_code']} — {a['reason']}")
+    reasons.append(result.get("summary") or "")
+    reasons.append("Agent decisions are capped below auto-approve — a human confirms them")
+    return {
+        "decision": "Exception Agent",
+        "output": "Resolution proposed" if result.get("resolved") else "Unresolved",
+        "confidence": 0.9 if result.get("resolved") else 0.3,
+        "reason": [r for r in reasons if r],
+    }

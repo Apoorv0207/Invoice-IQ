@@ -1,11 +1,13 @@
-from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
+from collections import defaultdict, deque
+from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks, Request
 from datetime import datetime
 from bson import ObjectId
 import mimetypes
+import time
 
+import config
 from services.mongodb import invoices_col, po_col
 from services.redis_cache import set_processing_status
-from services.vendor_memory import store_vendor_example
 from agents.invoice_agent import run_invoice_agent
 from tools.extractor import extract_po
 from models.invoice import InvoiceStatus
@@ -15,6 +17,27 @@ router = APIRouter(prefix="/api", tags=["upload"])
 ALLOWED_MIME_TYPES = {
     "application/pdf", "image/jpeg", "image/jpg", "image/png", "image/webp"
 }
+
+# ponytail: in-memory sliding window, per worker process. Every upload costs
+# Gemini calls, so this protects the quota on the public demo. Move to Redis
+# INCR+EXPIRE if the backend ever runs more than one instance.
+_upload_log: dict[str, deque] = defaultdict(deque)
+
+
+def check_upload_quota(request: Request, n: int = 1):
+    """Per-IP and global hourly caps on Gemini-backed uploads. Raises 429."""
+    forwarded = request.headers.get("x-forwarded-for", "")
+    ip = forwarded.split(",")[0].strip() or (request.client.host if request.client else "unknown")
+    now = time.monotonic()
+    buckets = [(f"ip:{ip}", config.UPLOADS_PER_IP_PER_HOUR), ("global", config.UPLOADS_GLOBAL_PER_HOUR)]
+    for key, limit in buckets:
+        log = _upload_log[key]
+        while log and now - log[0] > 3600:
+            log.popleft()
+        if len(log) + n > limit:
+            raise HTTPException(status_code=429, detail=f"Upload limit reached ({limit}/hour). Try again later.")
+    for key, _ in buckets:
+        _upload_log[key].extend([now] * n)
 
 
 async def process_invoice_background(
@@ -59,6 +82,8 @@ async def process_invoice_background(
                 "explainability": result.get("explanations", []),
                 "routing_reason": result.get("routing_reason", ""),
                 "processing_time_ms": result.get("processing_time_ms"),
+                "extraction_attempts": result.get("extract_attempts"),
+                "awaiting_review": bool(result.get("__interrupt__")),
                 "updated_at": datetime.utcnow()
             }}
         )
@@ -79,10 +104,12 @@ async def process_invoice_background(
 
 @router.post("/upload")
 async def upload_invoice(
+    request: Request,
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...)
 ):
     """Upload a single invoice. Processing happens in background."""
+    check_upload_quota(request)
     content_type = file.content_type or mimetypes.guess_type(file.filename)[0]
     if content_type not in ALLOWED_MIME_TYPES:
         raise HTTPException(status_code=400, detail=f"Unsupported file type: {content_type}")
@@ -125,11 +152,12 @@ async def upload_invoice(
 
 
 @router.post("/upload/po")
-async def upload_po(file: UploadFile = File(...)):
+async def upload_po(request: Request, file: UploadFile = File(...)):
     """
     Upload a Purchase Order document.
     Extracts PO data immediately (synchronous) and stores in MongoDB.
     """
+    check_upload_quota(request)
     content_type = file.content_type or mimetypes.guess_type(file.filename)[0]
     if content_type not in ALLOWED_MIME_TYPES:
         raise HTTPException(status_code=400, detail=f"Unsupported file type: {content_type}")
@@ -173,12 +201,14 @@ async def upload_po(file: UploadFile = File(...)):
 
 @router.post("/upload/batch")
 async def upload_batch(
+    request: Request,
     background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...)
 ):
     """Upload multiple invoices."""
     if len(files) > 20:
         raise HTTPException(status_code=400, detail="Max 20 files per batch.")
+    check_upload_quota(request, n=len(files))
 
     results = []
     for file in files:
@@ -188,6 +218,9 @@ async def upload_batch(
             continue
 
         file_bytes = await file.read()
+        if len(file_bytes) > 10 * 1024 * 1024:
+            results.append({"file": file.filename, "error": "File too large. Max 10MB."})
+            continue
         col = invoices_col()
         result = await col.insert_one({
             "file_name": file.filename,

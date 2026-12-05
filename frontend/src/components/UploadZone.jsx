@@ -3,6 +3,16 @@ import { Upload, FileText, X, CheckCircle, Loader } from 'lucide-react'
 import { uploadInvoice, uploadBatch } from '../utils/api'
 import clsx from 'clsx'
 
+// Demo invoices in /public/samples — one click, no file needed.
+const SAMPLES = [
+  { file: 'clean-invoice.png', label: 'Clean invoice' },
+  { file: 'math-error.png', label: 'Printed math error' },
+  { file: 'it-vendor.png', label: 'IT vendor' },
+  { file: 'skewed-scan.png', label: 'Skewed scan' },
+]
+
+const errorText = (err) => err.response?.data?.detail || err.message
+
 export default function UploadZone({ onUploadComplete }) {
   const [dragging, setDragging] = useState(false)
   const [files, setFiles] = useState([])
@@ -44,7 +54,22 @@ export default function UploadZone({ onUploadComplete }) {
       setFiles([])
       if (onUploadComplete) onUploadComplete()
     } catch (err) {
-      setResults([{ error: err.message }])
+      setResults([{ error: errorText(err) }])
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const trySample = async (sample) => {
+    setUploading(true)
+    setResults([])
+    try {
+      const blob = await (await fetch(`/samples/${sample.file}`)).blob()
+      const result = await uploadInvoice(new File([blob], sample.file, { type: 'image/png' }))
+      setResults([{ file: sample.file, ...result }])
+      if (onUploadComplete) onUploadComplete()
+    } catch (err) {
+      setResults([{ error: errorText(err) }])
     } finally {
       setUploading(false)
     }
@@ -76,6 +101,23 @@ export default function UploadZone({ onUploadComplete }) {
           className="hidden"
           onChange={handleFileInput}
         />
+      </div>
+
+      {/* Sample invoices */}
+      <div>
+        <p className="text-xs text-slate-500 mb-2">No invoice handy? Try a sample:</p>
+        <div className="flex flex-wrap gap-1.5">
+          {SAMPLES.map(sample => (
+            <button
+              key={sample.file}
+              onClick={() => trySample(sample)}
+              disabled={uploading}
+              className="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 disabled:opacity-50 transition-colors"
+            >
+              {sample.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* File List */}

@@ -39,6 +39,36 @@ def flatten_invoice_for_csv(doc: dict) -> dict:
     }
 
 
+# Declared before /export/{invoice_id}/... so "batch" isn't taken as an invoice id
+# (FastAPI matches routes in declaration order).
+@router.get("/export/batch/csv")
+async def export_batch_csv(status: str = "approved"):
+    """Export invoices as one CSV. status may be comma-separated, e.g. approved,auto_approved."""
+    col = invoices_col()
+    statuses = [x.strip() for x in status.split(",") if x.strip()]
+    cursor = col.find({"status": {"$in": statuses}}).sort("created_at", -1)
+    docs = await cursor.to_list(1000)
+
+    if not docs:
+        raise HTTPException(status_code=404, detail=f"No invoices with status '{status}'")
+
+    output = io.StringIO()
+    writer = csv.DictWriter(output, fieldnames=list(flatten_invoice_for_csv(docs[0]).keys()))
+    writer.writeheader()
+
+    for doc in docs:
+        writer.writerow(flatten_invoice_for_csv(doc))
+
+    output.seek(0)
+    filename = f"invoices_{'_'.join(statuses)}_{datetime.now().strftime('%Y%m%d')}.csv"
+
+    return StreamingResponse(
+        io.BytesIO(output.getvalue().encode()),
+        media_type="text/csv",
+        headers={"Content-Disposition": f"attachment; filename={filename}"}
+    )
+
+
 @router.get("/export/{invoice_id}/csv")
 async def export_invoice_csv(invoice_id: str):
     """Export a single invoice as CSV (Tally/QuickBooks compatible format)."""
@@ -127,32 +157,5 @@ async def export_invoice_json(invoice_id: str):
     return StreamingResponse(
         io.BytesIO(json.dumps(export_payload, indent=2, default=str).encode()),
         media_type="application/json",
-        headers={"Content-Disposition": f"attachment; filename={filename}"}
-    )
-
-
-@router.get("/export/batch/csv")
-async def export_batch_csv(status: str = "approved"):
-    """Export all approved invoices as a single CSV file."""
-    col = invoices_col()
-    cursor = col.find({"status": status}).sort("created_at", -1)
-    docs = await cursor.to_list(1000)
-
-    if not docs:
-        raise HTTPException(status_code=404, detail=f"No invoices with status '{status}'")
-
-    output = io.StringIO()
-    writer = csv.DictWriter(output, fieldnames=list(flatten_invoice_for_csv(docs[0]).keys()))
-    writer.writeheader()
-
-    for doc in docs:
-        writer.writerow(flatten_invoice_for_csv(doc))
-
-    output.seek(0)
-    filename = f"invoices_{status}_{datetime.now().strftime('%Y%m%d')}.csv"
-
-    return StreamingResponse(
-        io.BytesIO(output.getvalue().encode()),
-        media_type="text/csv",
         headers={"Content-Disposition": f"attachment; filename={filename}"}
     )

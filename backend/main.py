@@ -1,8 +1,10 @@
+import asyncio
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 import config
-from services.mongodb import create_indexes
+from services.mongodb import create_indexes, get_async_db
 from routes.upload import router as upload_router
 from routes.invoices import router as invoices_router
 from routes.review import router as review_router
@@ -13,7 +15,7 @@ from routes.po import router as po_router
 app = FastAPI(
     title="InvoiceIQ API v2",
     description="AI-powered invoice processing — LangGraph + Gemini 2.5 Flash",
-    version="2.0.0"
+    version="2.1.0"
 )
 
 app.add_middleware(
@@ -34,16 +36,25 @@ app.include_router(po_router)
 
 @app.on_event("startup")
 async def startup():
-    await create_indexes()
-    print("🚀 InvoiceIQ v2 API started")
-    print(f"   Docs: http://localhost:8000/docs")
+    # Don't crash on a bad DB config: /health then reports the error instead of
+    # the service looping on restarts with no response at all.
+    try:
+        await create_indexes()
+    except Exception as e:
+        print(f"❌ MongoDB unavailable at startup: {e}")
+    print("🚀 InvoiceIQ API started — docs at /docs")
 
 
 @app.get("/")
 async def root():
-    return {"app": "InvoiceIQ", "version": "2.0.0", "status": "running", "docs": "/docs"}
+    return {"app": "InvoiceIQ", "version": "2.1.0", "status": "running", "docs": "/docs"}
 
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "version": "2.0.0"}
+    try:
+        await asyncio.wait_for(get_async_db().command("ping"), timeout=5)
+        db = "ok"
+    except Exception as e:
+        db = f"error: {type(e).__name__}: {str(e)[:200]}"
+    return {"status": "ok" if db == "ok" else "degraded", "db": db, "version": "2.1.0"}

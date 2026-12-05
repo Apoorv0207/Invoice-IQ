@@ -42,7 +42,7 @@ export const exportCsv = (id) =>
 export const exportJson = (id) =>
   window.open(`${API}/api/export/${id}/json`, "_blank");
 
-export const exportBatchCsv = (status = "approved") =>
+export const exportBatchCsv = (status = "approved,auto_approved") =>
   window.open(`${API}/api/export/batch/csv?status=${status}`, "_blank");
 
 // Purchase Orders

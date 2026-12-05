@@ -35,9 +35,9 @@ def validate_math(
     # ─── Level 1: Individual line item math ───────────────
     computed_subtotal = 0.0
     for i, item in enumerate(line_items):
-        qty = item.get("quantity", 0)
-        unit_price = item.get("unit_price", 0)
-        stated_total = item.get("total", 0)
+        qty = item.get("quantity") or 0
+        unit_price = item.get("unit_price") or 0
+        stated_total = item.get("total") or 0
 
         if qty and unit_price:
             expected = round(qty * unit_price, 2)
@@ -82,12 +82,14 @@ def validate_math(
                 "detail": " | ".join(errors) if errors else f"Line item errors found"
             }
 
-    if line_item_errors:
+    if line_item_errors or errors:
+        # errors here = subtotal mismatch (the total itself added up)
+        detail = [f"{len(line_item_errors)} line item(s) have math errors"] if line_item_errors else []
         return {
             "math_valid": False,
             "discrepancy": None,
             "line_item_errors": line_item_errors,
-            "detail": f"{len(line_item_errors)} line item(s) have math errors"
+            "detail": " | ".join(errors + detail)
         }
 
     return {
